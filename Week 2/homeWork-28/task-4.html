@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let attempts = 0;
+            let sum = 0;
+            const allNums = [];
+            while (true) {
+                const userNumString = prompt("Enter your number from 1 to 100");
+                const userNum = parseInt(userNumString);
+                if (userNumString !== null) {
+                    if (!isNaN(userNum) && userNum >= 1 && userNum <= 100) {
+                        allNums.push(userNum);
+                        attempts++;
+                    }
+                } else {
+                    break;
+                }
+            }
+            for (let i = 0; i < allNums.length; i++) {
+                sum += allNums[i];
+            }
+            if (attempts !== 0) {
+                const arithmeticMean = sum / attempts;
+                alert(
+                    `Amount of numbers: ${attempts}\nArithmetic mean = ${arithmeticMean}`
+                );
+            } else {
+                alert("There is no numbers");
+            }
+        </script>
+    </body>
+</html>

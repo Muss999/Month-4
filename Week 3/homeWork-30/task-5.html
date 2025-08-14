@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const Elevator = {
+                currentFloor: 1,
+                toFloor: function (floor) {
+                    if (floor >= 1 && floor <= 16) {
+                        if (this.currentFloor < floor) {
+                            for (let i = this.currentFloor; i < floor; i++) {
+                                this.upOneFloor();
+                            }
+                        } else {
+                            for (let i = this.currentFloor; i > floor; i--) {
+                                this.downOneFloor();
+                            }
+                        }
+                    } else {
+                        console.log("Invalid floor");
+                    }
+                },
+                printFloor: function () {
+                    console.log(
+                        `Elevator is on the ${this.currentFloor} floor`
+                    );
+                },
+                upOneFloor: function () {
+                    if (this.currentFloor !== 16) {
+                        this.currentFloor++;
+                        this.printFloor();
+                    }
+                },
+                downOneFloor: function () {
+                    if (this.currentFloor !== 1) {
+                        this.currentFloor--;
+                        this.printFloor();
+                    }
+                },
+            };
+            Elevator.printFloor(); // вызывать этот метод в начале каждого шага
+            Elevator.upOneFloor();
+            Elevator.upOneFloor();
+            Elevator.upOneFloor();
+            Elevator.upOneFloor();
+            console.log(`Current floor is ${Elevator.currentFloor}`); // вызывать эту консоль в конце каждого шага
+
+            Elevator.printFloor();
+            Elevator.toFloor(160);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(-999);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor("fff");
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(null);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(1);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(10);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(2);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.toFloor(16);
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+
+            Elevator.printFloor();
+            Elevator.downOneFloor();
+            Elevator.downOneFloor();
+            Elevator.downOneFloor();
+            console.log(`Current floor is ${Elevator.currentFloor}`);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const firstRandomNum = Math.floor(Math.random() * 9 + 1);
+            const secondRandomNum = Math.floor(Math.random() * 9 + 1);
+            const userAnswer = parseInt(
+                prompt(`What is ${firstRandomNum} * ${secondRandomNum}?`)
+            );
+            const rightAnswer = firstRandomNum * secondRandomNum;
+
+            if (!isNaN(userAnswer)) {
+                if (userAnswer === rightAnswer) {
+                    alert("You are correct!");
+                } else {
+                    alert("You are wrong");
+                }
+            } else {
+                alert("It's not a number!");
+            }
+        </script>
+    </body>
+</html>

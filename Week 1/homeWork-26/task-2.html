@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Task 2</title>
+    </head>
+    <body>
+        <script>
+            const userAge = parseInt(prompt("How old are you?"));
+
+            if (userAge >= 1 && userAge <= 13) {
+                alert("You should watch 'Zootopia'");
+            } else if (userAge >= 14 && userAge <= 17) {
+                alert("You should watch 'Spirited away'");
+            } else if (userAge >= 18 && userAge <= 100) {
+                alert("You should watch 'Godfather'");
+            } else if (userAge >= 101 && userAge <= 130) {
+                alert("You should watch 'My little pony'");
+            } else if (userAge > 130) {
+                alert(
+                    "I think you are a vampire. I can suggest you to watch 'Van Helsing'"
+                );
+            } else {
+                alert("Invalid age");
+            }
+        </script>
+    </body>
+</html>

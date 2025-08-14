@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const initialList = [
+                " Jarry",
+                " Sue",
+                " Roy",
+                " Harry",
+                " Potter",
+                " Manny",
+                " Donatelo",
+            ];
+            const Host = {
+                guestList: [],
+                setGuestList: function (guests) {
+                    for (let i = 0; i < guests.length; i++) {
+                        const randomNum = Math.floor(Math.random() * 5 + 1);
+                        if (randomNum !== 1) {
+                            this.guestList.push(guests[i]);
+                        }
+                    }
+                },
+            };
+            Host.setGuestList(initialList);
+            console.log(
+                `Initially, the guest list had: ${initialList.length} names.\nAfter the Host decided, only ${Host.guestList.length} names were left.\nHost decided on:${Host.guestList} to come to the party.`
+            );
+        </script>
+    </body>
+</html>

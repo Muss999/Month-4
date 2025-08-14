@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const currentYear = new Date().getFullYear();
+            const userBirthYear = parseInt(prompt("Enter your birth year"));
+
+            if (!isNaN(userBirthYear) && userBirthYear < currentYear) {
+                const userAge = currentYear - userBirthYear;
+                const userAgeMonth = userAge * 12;
+                const userAgeDays = userAge * 365;
+                const userAgeHours = userAgeDays * 24;
+                const userAgeMinutes = userAgeHours * 60;
+                const userAgeSeconds = userAgeMinutes * 60;
+                alert(
+                    `Your are ${userAge} years old.\nTo ${currentYear} you lived:\nMonth: ${userAgeMonth}\nDays: ${userAgeDays}\nHours: ${userAgeHours}\nMinutes: ${userAgeMinutes}\nSeconds: ${userAgeSeconds}`
+                );
+            } else {
+                alert("Invalid birth year");
+            }
+        </script>
+    </body>
+</html>

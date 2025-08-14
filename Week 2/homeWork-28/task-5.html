@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let a = 2;
+            console.log(typeof a);
+            let rightAnswers = 0;
+            let wrongAnswers = 0;
+            while (true) {
+                const firstRandomNum = Math.floor(Math.random() * 9 + 1);
+                const secondRandomNum = Math.floor(Math.random() * 9 + 1);
+                const userAnswerString = prompt(
+                    `What is ${firstRandomNum} * ${secondRandomNum}?`
+                );
+                if (userAnswerString !== null) {
+                    if (typeof userAnswerString !== "string") {
+                        // its not working
+                        const userAnswer = parseInt(userAnswerString);
+                        const rightAnswer = firstRandomNum * secondRandomNum;
+
+                        if (userAnswer === rightAnswer) {
+                            rightAnswers++;
+                        } else {
+                            wrongAnswers++;
+                        }
+                    } else {
+                        alert("It is not a number");
+                    }
+                } else {
+                    break;
+                }
+            }
+            const allAnswers = rightAnswers + wrongAnswers;
+            alert(
+                `All answers: ${allAnswers}\nRight answers: ${rightAnswers}\nWrong answers: ${wrongAnswers}`
+            );
+        </script>
+    </body>
+</html>

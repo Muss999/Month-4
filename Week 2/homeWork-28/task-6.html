@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const border = {
+                y: 12,
+                x: 6,
+            };
+            const userX = parseInt(prompt("Enter X coordinates"));
+
+            if (!isNaN(userX)) {
+                const userY = parseInt(prompt("Enter Y coordinates"));
+                if (!isNaN(userY)) {
+                    if (userX === border.x || userY === border.y) {
+                        alert("Your house located on border");
+                    } else if (userX > border.x && userY > border.y) {
+                        alert("Your house located on North East");
+                    } else if (userX > border.x && userY < border.y) {
+                        alert("Your house located on South East");
+                    } else if (userX < border.x && userY > border.y) {
+                        alert("Your house located on North West");
+                    } else if (userX < border.x && userY < border.y) {
+                        alert("Your house located on South West");
+                    }
+                } else {
+                    alert("Invalid Y coordinates");
+                }
+            } else {
+                alert("Invalid X coordinates");
+            }
+        </script>
+    </body>
+</html>

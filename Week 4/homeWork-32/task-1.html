@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            let userScore = 0;
+            let computerScore = 0;
+
+            while (true) {
+                const userChoice = prompt(
+                    "Choose your variant\nrock, scissors, paper, lizard, spok"
+                );
+                if (userChoice !== null) {
+                    if (
+                        userChoice === "rock" ||
+                        userChoice === "scissors" ||
+                        userChoice === "paper" ||
+                        userChoice === "lizard" ||
+                        userChoice === "spok"
+                    ) {
+                        const getRandomNumber = (min, max) => {
+                            return (
+                                Math.floor(Math.random() * (max - min + 1)) +
+                                min
+                            );
+                        };
+                        const randomNumber = getRandomNumber(1, 5);
+                        let computerChoice = "";
+
+                        switch (randomNumber) {
+                            case 1:
+                                computerChoice = "rock";
+                                break;
+                            case 2:
+                                computerChoice = "scissors";
+                                break;
+                            case 3:
+                                computerChoice = "paper";
+                                break;
+                            case 4:
+                                computerChoice = "lizard";
+                                break;
+                            case 5:
+                                computerChoice = "spok";
+                                break;
+                            default:
+                                alert("Error");
+                        }
+
+                        const getWinner = (whoWin) => {
+                            if (whoWin === "user") {
+                                userScore++;
+                                alert(
+                                    `Computer chose ${computerChoice}\nYou chose ${userChoice}\nUser win!\nCurrent scores:\nComputer - ${computerScore}\nUser - ${userScore}`
+                                );
+                            } else if (whoWin === "computer") {
+                                computerScore++;
+                                alert(
+                                    `Computer chose ${computerChoice}\nYou chose ${userChoice}\nComputer win!\nCurrent scores:\nComputer - ${computerScore}\nUser - ${userScore}`
+                                );
+                            } else if (whoWin === "draw") {
+                                alert(
+                                    `Computer chose ${computerChoice}\nYou chose ${userChoice}\nDraw!\nCurrent scores:\nComputer - ${computerScore}\nUser - ${userScore}`
+                                );
+                            }
+                        };
+
+                        if (computerChoice === userChoice) {
+                            getWinner("draw");
+                        } else if (
+                            computerChoice === "rock" &&
+                            userChoice === "scissors"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "rock" &&
+                            userChoice === "paper"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "rock" &&
+                            userChoice === "lizard"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "rock" &&
+                            userChoice === "spok"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "scissors" &&
+                            userChoice === "rock"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "scissors" &&
+                            userChoice === "paper"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "scissors" &&
+                            userChoice === "lizard"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "scissors" &&
+                            userChoice === "spok"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "paper" &&
+                            userChoice === "rock"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "paper" &&
+                            userChoice === "scissors"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "paper" &&
+                            userChoice === "lizard"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "paper" &&
+                            userChoice === "spok"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "lizard" &&
+                            userChoice === "rock"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "lizard" &&
+                            userChoice === "scissors"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "lizard" &&
+                            userChoice === "paper"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "lizard" &&
+                            userChoice === "spok"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "spok" &&
+                            userChoice === "rock"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "spok" &&
+                            userChoice === "scissors"
+                        ) {
+                            getWinner("computer");
+                        } else if (
+                            computerChoice === "spok" &&
+                            userChoice === "paper"
+                        ) {
+                            getWinner("user");
+                        } else if (
+                            computerChoice === "spok" &&
+                            userChoice === "lizard"
+                        ) {
+                            getWinner("user");
+                        }
+                    } else {
+                        alert("Invalid variant");
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (userScore > computerScore) {
+                alert(
+                    `User won!\nFinal scores:\nComputer - ${computerScore}\nUser - ${userScore}`
+                );
+            } else {
+                alert(
+                    `Computer won!\nFinal scores:\nComputer - ${computerScore}\nUser - ${userScore}`
+                );
+            }
+        </script>
+    </body>
+</html>

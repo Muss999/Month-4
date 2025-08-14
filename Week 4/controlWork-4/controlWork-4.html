@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const Hero = {
+                name: "Pathfinder",
+                hitPoints: 25,
+                armorClass: 12,
+                attackBonus: 5,
+                magicSlots: 2,
+                getStatus: function () {
+                    return `${this.name}: ${this.hitPoints} HP`;
+                },
+                changeHP: function (damage) {
+                    if (this.hitPoints >= damage) {
+                        const remainingHP = this.hitPoints - damage;
+                        this.hitPoints = remainingHP;
+                    } else {
+                        this.hitPoints = 0;
+                    }
+                },
+                getMagicMissileDamage: function () {
+                    const magicMissileDamage =
+                        Dice.d4() + Dice.d4() + Dice.d4() + 3;
+                    return magicMissileDamage;
+                },
+            };
+
+            const Enemy = {
+                name: "Zombie",
+                hitPoints: 30,
+                armorClass: 15,
+                attackBonus: 4,
+                getStatus: function () {
+                    return `${this.name}: ${this.hitPoints} HP`;
+                },
+                changeHP: function (damage) {
+                    if (this.hitPoints >= damage) {
+                        const remainingHP = this.hitPoints - damage;
+                        this.hitPoints = remainingHP;
+                    } else {
+                        this.hitPoints = 0;
+                    }
+                },
+            };
+
+            const Dice = {
+                randomInt: (min, max) => {
+                    return Math.floor(Math.random() * (max - min + 1)) + min;
+                },
+                d4: function () {
+                    return this.randomInt(1, 4);
+                },
+                d6: function () {
+                    return this.randomInt(1, 6);
+                },
+                d20: function () {
+                    return this.randomInt(1, 20);
+                },
+            };
+
+            const addDividingLine = () => {
+                console.log("=====================");
+            };
+
+            const bardSentences = [
+                "Хватит валять дурака, пора уже тушить пожар в этой программе.",
+                "Мне сказали, что я как маг - всегда готов применить заклинание. Только вместо огня у меня аккорды!",
+                "Скелеты, гоблины, жуткие твари... Кажется, мой концерт в подземелье начался!",
+                "Трус умирает сто раз. Мужественный человек – лишь однажды.",
+                "Людям для жизни необходимы три вещи: еда, питье и сплетни.",
+                "Когда бросаете кости на успех, не забывайте добавить немного моей музыки - она всегда приносит удачу (или хотя бы улыбку)!",
+            ];
+
+            const getRandomBardSentence = (sentencesArr) => {
+                const randomBardSentence = Math.floor(
+                    Math.random() * sentencesArr.length
+                );
+                return bardSentences[randomBardSentence];
+            };
+
+            while (true) {
+                const heroAttack = () => {
+                    const heroAttackAttempt = Dice.d20() + Hero.attackBonus;
+                    if (heroAttackAttempt > Enemy.armorClass) {
+                        const heroAttackDamage = Dice.d6() + Dice.d6();
+                        Enemy.changeHP(heroAttackDamage);
+                        console.log(
+                            `${
+                                Hero.name
+                            } inflicted ${heroAttackDamage} damage\nEnemy status: ${Enemy.getStatus()}`
+                        );
+                    } else {
+                        console.log(`${Hero.name} did not get the enemy`);
+                    }
+                };
+
+                const EnemyAttack = () => {
+                    const enemyAttackAttempt = Dice.d20() + Enemy.attackBonus;
+                    if (enemyAttackAttempt > Hero.armorClass) {
+                        const enemyAttackDamage = Dice.d6();
+                        Hero.changeHP(enemyAttackDamage);
+                        console.log(
+                            `${
+                                Enemy.name
+                            } inflicted ${enemyAttackDamage} damage\nHero status: ${Hero.getStatus()}`
+                        );
+                        addDividingLine();
+                    } else {
+                        console.log(`${Enemy.name} did not get the hero`);
+                        addDividingLine();
+                    }
+                };
+
+                let isHeroSurrender = false;
+                while (true) {
+                    const heroMove = prompt(
+                        "Choose your move:\n1 - Simple attack\n2 - Magic missile\n3 - Listen bard\n4 - Run away (game over)"
+                    );
+
+                    if (heroMove === null) {
+                        isHeroSurrender = true;
+                        break;
+                    } else {
+                        const heroMoveNumber = parseInt(heroMove);
+                        if (!isNaN(heroMoveNumber)) {
+                            if (heroMoveNumber === 1) {
+                                heroAttack();
+                                break;
+                            } else if (heroMoveNumber === 2) {
+                                let magicMissileDamage = 0;
+                                if (Hero.magicSlots > 0) {
+                                    magicMissileDamage =
+                                        Hero.getMagicMissileDamage();
+                                    Hero.magicSlots--;
+                                } else {
+                                    console.log(
+                                        `${Hero.name} don't have magic missiles anymore`
+                                    );
+                                    addDividingLine();
+                                    continue;
+                                }
+                                Enemy.changeHP(magicMissileDamage);
+                                console.log(
+                                    `${
+                                        Hero.name
+                                    } inflicted ${magicMissileDamage} magic missile damage\nEnemy status: ${Enemy.getStatus()}`
+                                );
+                                break;
+                            } else if (heroMoveNumber === 3) {
+                                console.log(
+                                    getRandomBardSentence(bardSentences)
+                                );
+                                break;
+                            } else if (heroMoveNumber === 4) {
+                                isHeroSurrender = true;
+                                break;
+                            } else {
+                                console.log(
+                                    `${Hero.name} did not choose move.\nChoose again!`
+                                );
+                                addDividingLine();
+                            }
+                        } else {
+                            console.log("It's not a number");
+                            addDividingLine();
+                        }
+                    }
+                }
+
+                if (isHeroSurrender === true) {
+                    console.log(
+                        `${Hero.name} run away from ${
+                            Enemy.name
+                        }\nGame over!\n${Hero.getStatus()}\n${Enemy.getStatus()}`
+                    );
+                    break;
+                }
+
+                if (Enemy.hitPoints === 0) {
+                    console.log(`${Hero.name} won ${Enemy.name}!`);
+                    break;
+                }
+
+                EnemyAttack();
+                if (Hero.hitPoints === 0) {
+                    console.log(`${Enemy.name} won ${Hero.name}!`);
+                    break;
+                }
+            }
+        </script>
+    </body>
+</html>

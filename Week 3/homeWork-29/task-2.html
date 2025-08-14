@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const userNumString = prompt("Enter num");
+            const userNum = parseInt(userNumString);
+
+            const checkUserNum = (number, numberString) => {
+                if (numberString !== null) {
+                    if (numberString !== "") {
+                        if (!isNaN(number)) {
+                            if (number === 0) {
+                                return "You entered 0";
+                            } else if (number > 0) {
+                                return "You entered positive number";
+                            } else if (number < 0) {
+                                return "You entered negative number";
+                            }
+                        } else {
+                            return "You did not entered a number";
+                        }
+                    } else {
+                        return "You entered nothing";
+                    }
+                } else {
+                    return "You click 'Cancel'";
+                }
+            };
+
+            const checkedUserNum = checkUserNum(userNum, userNumString);
+            alert(checkedUserNum);
+        </script>
+    </body>
+</html>

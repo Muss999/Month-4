@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const currentTime = new Date();
+            const currentTimeMiliseconds = Date.parse(currentTime);
+            const currentYear = currentTime.getFullYear();
+            const userBirthYear = parseInt(
+                prompt("Enter your birth year from 100 to current year")
+            );
+            if (
+                !isNaN(userBirthYear) &&
+                userBirthYear >= 100 &&
+                userBirthYear <= currentYear
+            ) {
+                const userBirthMonthString = prompt("Enter your birth month");
+                let userBirthMonthNum = 12;
+                if (
+                    userBirthMonthString !== null &&
+                    userBirthMonthString !== ""
+                ) {
+                    const userBirthMonthStringLow =
+                        userBirthMonthString.toLowerCase();
+                    switch (userBirthMonthStringLow) {
+                        case "january":
+                            userBirthMonthNum = 0;
+                            break;
+                        case "february":
+                            userBirthMonthNum = 1;
+                            break;
+                        case "march":
+                            userBirthMonthNum = 2;
+                            break;
+                        case "april":
+                            userBirthMonthNum = 3;
+                            break;
+                        case "may":
+                            userBirthMonthNum = 4;
+                            break;
+                        case "june":
+                            userBirthMonthNum = 5;
+                            break;
+                        case "july":
+                            userBirthMonthNum = 6;
+                            break;
+                        case "august":
+                            userBirthMonthNum = 7;
+                            break;
+                        case "september":
+                            userBirthMonthNum = 8;
+                            break;
+                        case "october":
+                            userBirthMonthNum = 9;
+                            break;
+                        case "november":
+                            userBirthMonthNum = 10;
+                            break;
+                        case "december":
+                            userBirthMonthNum = 11;
+                            break;
+                        default:
+                            alert(
+                                `We don't have ${userBirthMonthStringLow} month`
+                            );
+                    }
+                    if (userBirthMonthNum >= 0 && userBirthMonthNum <= 11) {
+                        const userBirthDay = parseInt(
+                            prompt("Enter your birth day")
+                        );
+                        if (
+                            !isNaN(userBirthDay) &&
+                            userBirthDay >= 1 &&
+                            userBirthDay <= 31
+                        ) {
+                            const userDate = new Date(
+                                userBirthYear,
+                                userBirthMonthNum,
+                                userBirthDay
+                            );
+                            const userDateMiliseconds = Date.parse(userDate);
+                            const time =
+                                currentTimeMiliseconds - userDateMiliseconds;
+                            console.log(currentTimeMiliseconds);
+                            console.log(userDateMiliseconds);
+                            console.log(time);
+                            const userLivedYears = new Date(time);
+                            console.log(userLivedYears);
+                        } else {
+                            alert("Invalid birth day");
+                        }
+                    }
+                } else {
+                    alert("Invalid birth month");
+                }
+            } else {
+                alert("Invalid birth year");
+            }
+        </script>
+    </body>
+</html>

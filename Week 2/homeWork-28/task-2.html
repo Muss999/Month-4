@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const userString = prompt("Enter your sentence");
+            let middleString = "";
+            let finalString = "";
+
+            if (userString !== null && userString !== "") {
+                middleString = `* ${userString} *`;
+
+                for (let i = 1; i <= 3; i++) {
+                    if (i === 2) {
+                        finalString += `\n${middleString}\n`;
+                    } else {
+                        for (let j = 1; j <= middleString.length; j++) {
+                            finalString += "*";
+                        }
+                    }
+                }
+
+                console.log(finalString);
+            } else {
+                alert("Invalid sentece");
+            }
+        </script>
+    </body>
+</html>

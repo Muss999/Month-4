@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const userSymbol = prompt("Enter symbol");
+            let userConclusion = "";
+
+            if (userSymbol !== null && userSymbol !== "") {
+                if (userSymbol.length === 1) {
+                    for (let i = 0; i < 7; i++) {
+                        for (let j = 0; j < 20; j++) {
+                            userConclusion += userSymbol;
+                        }
+                        userConclusion += "\n";
+                    }
+                    alert(userConclusion);
+                } else {
+                    alert("Invalid length!");
+                }
+            } else {
+                alert("Invalid symbol!");
+            }
+        </script>
+    </body>
+</html>

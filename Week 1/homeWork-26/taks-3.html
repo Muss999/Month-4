@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Task 3</title>
+    </head>
+    <body>
+        <script>
+            const userDrink = prompt("What is your favourite drink?");
+
+            switch (userDrink) {
+                case "beer":
+                case "vodka":
+                    alert(
+                        "Drinking alcohol is bad. You are killing your health!"
+                    );
+                    break;
+                case "coffee":
+                    alert(
+                        "Too much caffeine can cause anxiety in people with panic or anxiety disorders. So don't drink a lot of coffee!"
+                    );
+                    break;
+                case "milk":
+                    alert("It's good choice!");
+                    break;
+                case "kvas":
+                    alert("I think you love russian culture");
+                    break;
+                case "juice":
+                    alert("It's better than alcohol!");
+                    break;
+                default:
+                    alert("Invalid drink");
+            }
+        </script>
+    </body>
+</html>

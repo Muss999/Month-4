@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const Circle = {
+                getCircleSquare: function () {
+                    const circleSquare = Math.PI * this.radius ** 2;
+                    const result = Math.round(circleSquare * 100) / 100;
+                    return result;
+                },
+                getLengthOfCircle: function () {
+                    const LengthOfCircle = 2 * Math.PI * this.radius;
+                    const result = Math.round(LengthOfCircle * 100) / 100;
+                    return result;
+                },
+            };
+            const userRadius = parseInt(prompt("Enter radius of circle in sm"));
+            if (!isNaN(userRadius)) {
+                if (userRadius > 0) {
+                    Circle.radius = userRadius;
+                    alert(
+                        `Circle radius is: ${
+                            Circle.radius
+                        } sm\nCircle square is: ${Circle.getCircleSquare()} sm²\nCirlce length is: ${Circle.getLengthOfCircle()} sm`
+                    );
+                } else {
+                    alert("Negative radius is not possible");
+                }
+            } else {
+                alert("Invalid radius");
+            }
+        </script>
+    </body>
+</html>

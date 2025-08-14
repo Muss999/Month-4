@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const samples = 10000;
+            const generatedNums = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            let allNums = `Number of all samples: ${samples}\n`;
+            for (let i = 0; i < samples; i++) {
+                const randomNum = Math.floor(Math.random() * 10);
+                generatedNums[randomNum]++;
+            }
+            for (let i = 0; i < generatedNums.length; i++) {
+                allNums += `Number ${i} - ${generatedNums[i]} times\n`;
+            }
+            alert(allNums);
+        </script>
+    </body>
+</html>

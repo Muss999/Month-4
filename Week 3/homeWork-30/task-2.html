@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const Calculator = {
+                read: function () {
+                    const userFirstNum = parseInt(prompt("Enter first num"));
+                    if (!isNaN(userFirstNum)) {
+                        const userSecondNum = parseInt(
+                            prompt("Enter second num")
+                        );
+                        if (!isNaN(userSecondNum)) {
+                            this.firstNum = userFirstNum;
+                            this.secondNum = userSecondNum;
+                        } else {
+                            alert("Invalid second num");
+                        }
+                    } else {
+                        alert("Invalid first num");
+                    }
+                },
+                sum: function () {
+                    const sumNums = this.firstNum + this.secondNum;
+                    return `${this.firstNum} + ${this.secondNum} = ${sumNums}`;
+                },
+                minus: function () {
+                    const minusNums = this.firstNum - this.secondNum;
+                    return `${this.firstNum} - ${this.secondNum} = ${minusNums}`;
+                },
+                multiply: function () {
+                    const multiplyNums = this.firstNum * this.secondNum;
+                    return `${this.firstNum} * ${this.secondNum} = ${multiplyNums}`;
+                },
+                division: function () {
+                    const divisionNums = this.firstNum / this.secondNum;
+                    return `${this.firstNum} / ${this.secondNum} = ${divisionNums}`;
+                },
+            };
+            Calculator.read();
+            if (Calculator.firstNum && Calculator.secondNum) {
+                alert(Calculator.sum());
+                alert(Calculator.minus());
+                alert(Calculator.division());
+                alert(Calculator.multiply());
+            }
+        </script>
+    </body>
+</html>

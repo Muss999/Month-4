@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const words = [
+                "cat",
+                "elephant",
+                "dog",
+                "guitar",
+                "fox",
+                "mountain",
+                "bat",
+                "penguin",
+                "cow",
+                "puzzle",
+                "rat",
+                "airplane",
+                "bee",
+                "umbrella",
+                "owl",
+                "chocolate",
+                "egg",
+                "backpack",
+                "jam",
+                "waterfall",
+                "pie",
+                "volcano",
+                "nut",
+                "rainforest",
+                "bun",
+                "jacket",
+                "cap",
+                "butterfly",
+                "hat",
+                "sweater",
+                "zip",
+                "helicopter",
+                "tie",
+                "motorcycle",
+                "bow",
+                "engineer",
+                "car",
+                "detective",
+                "bus",
+                "lightning",
+            ];
+
+            while (true) {
+                let randomWordIndex = 0;
+                const getRandomWord = (wordsAmount) => {
+                    randomWordIndex = Math.floor(Math.random() * wordsAmount);
+                    return words[randomWordIndex];
+                };
+                const randomWord = getRandomWord(words.length);
+
+                if (words.length === 0) {
+                    alert(
+                        "There are no words any more\nRestart page to play game again!"
+                    );
+                    break;
+                }
+                words.splice(randomWordIndex, 1);
+
+                const gameInfo = {
+                    userAttempts: 0,
+                    randomWordArr: [],
+                    userLetter: null,
+                    userLetterLowerCase: null,
+                };
+
+                const makeHiddenWord = (randomWord, randomWordArr) => {
+                    for (let i = 0; i < randomWord.length; i++) {
+                        randomWordArr.push("_");
+                    }
+                };
+                makeHiddenWord(randomWord, gameInfo.randomWordArr);
+
+                while (true) {
+                    const randomWordHidden = gameInfo.randomWordArr.join(" ");
+                    gameInfo.userLetter = prompt(
+                        `There are ${randomWord.length} letters in word\nWord: ${randomWordHidden}\nEnter your letter`
+                    );
+                    if (gameInfo.userLetter === null) {
+                        break;
+                    }
+
+                    if (
+                        gameInfo.userLetter.length > 1 ||
+                        gameInfo.userLetter === "" ||
+                        gameInfo.userLetter === " "
+                    ) {
+                        alert("Invalid letter");
+                        continue;
+                    } else {
+                        gameInfo.userLetterLowerCase =
+                            gameInfo.userLetter.toLowerCase();
+
+                        for (let i = 0; i < randomWord.length; i++) {
+                            if (
+                                randomWord[i] === gameInfo.userLetterLowerCase
+                            ) {
+                                gameInfo.randomWordArr[i] =
+                                    gameInfo.userLetterLowerCase;
+                            }
+                        }
+                        gameInfo.userAttempts++;
+
+                        const hasUnderline = (arr) => {
+                            for (let i = 0; i < arr.length; i++) {
+                                if (arr[i] === "_") {
+                                    return true;
+                                }
+                            }
+                            return false;
+                        };
+                        if (!hasUnderline(gameInfo.randomWordArr)) {
+                            alert(
+                                `You guessed the hidden word!\nHidden word was "${randomWord}"\nYou spent ${gameInfo.userAttempts} attempts!`
+                            );
+                            break;
+                        }
+                    }
+                }
+                if (gameInfo.userLetter === null) {
+                    alert(
+                        `You turn off the game!\nThe last hidden word was "${randomWord}"`
+                    );
+                    break;
+                }
+            }
+        </script>
+    </body>
+</html>

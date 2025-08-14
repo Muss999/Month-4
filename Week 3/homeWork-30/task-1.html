@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const MyCat = {
+                name: "Mitty",
+                age: 6,
+                color: "gray",
+                getFullInfo: function () {
+                    return `Cat's name - ${this.name}, it's age is ${this.age}, it is ${this.color}`;
+                },
+                plusOneYear: function () {
+                    return this.age++;
+                },
+            };
+            const MySibling = {
+                name: "Eldar",
+                age: 6,
+                grade: 3,
+                gender: "male",
+                getFullInfo: function () {
+                    let finalText = "";
+                    finalText += `Sibling's name - ${this.name}\n`;
+                    if (this.gender === "male") {
+                        finalText += `${this.name} is boy\nHis age is ${this.age}\nHe studies in ${this.grade} grade`;
+                    } else if (this.gender === "female") {
+                        finalText += `${this.name} is girl\nHer age is ${this.age}\nShe studies in ${this.grade} grade`;
+                    }
+                    return finalText;
+                },
+            };
+            const MyPc = {
+                cpu: "i5 12400f",
+                gpu: "rtx 4060",
+                ssd: "512gb",
+                getFullInfo: function () {
+                    return `My pc info:\nCPU - ${this.cpu}, GPU - ${this.gpu}, SSD - ${this.ssd}`;
+                },
+            };
+            MyCat.plusOneYear();
+            console.log(MyCat.getFullInfo());
+            console.log(MySibling.getFullInfo());
+            console.log(MyPc.getFullInfo());
+        </script>
+    </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const createRandomNumArr = () => {
+                const randomNumArr = [];
+                for (let i = 0; i < 3; i++) {
+                    const randomNum = Math.floor(Math.random() * 13 + 13);
+                    randomNumArr.push(randomNum);
+                }
+                return randomNumArr;
+            };
+
+            const southData = createRandomNumArr();
+            const westData = createRandomNumArr();
+            const eastData = createRandomNumArr();
+            const northData = createRandomNumArr();
+
+            const allData = [
+                ...southData,
+                ...westData,
+                ...eastData,
+                ...northData,
+            ];
+            const findArithmeticMean = (array) => {
+                let sum = 0;
+                for (let i = 0; i < array.length; i++) [(sum += array[i])];
+                const arithmeticMean = Math.floor(sum / array.length);
+                return arithmeticMean;
+            };
+            const userResult = findArithmeticMean(allData);
+            console.log(`All data's arithmetic mean is ${userResult}`);
+        </script>
+    </body>
+</html>

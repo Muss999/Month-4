@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const countChars = (symbol, sentence) => {
+                let symbolCounter = 0;
+                for (let i = 0; i < sentence.length; i++) {
+                    if (symbol === sentence[i]) {
+                        symbolCounter++;
+                    }
+                }
+                return symbolCounter;
+            };
+            const userSymbol = prompt("Enter your symbol");
+            if (userSymbol) {
+                const userSentence = prompt("Enter your sentence");
+                if (userSentence) {
+                    const userResult = countChars(userSymbol, userSentence);
+                    alert(userResult);
+                } else {
+                    alert("Invalid sentence");
+                }
+            } else {
+                alert("Invalid symbol");
+            }
+        </script>
+    </body>
+</html>

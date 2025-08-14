@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <script>
+            const firstNum = parseInt(prompt("Enter first num"));
+
+            if (!isNaN(firstNum)) {
+                const secondNum = parseInt(prompt("Enter second num"));
+                if (!isNaN(secondNum)) {
+                    if (firstNum > secondNum) {
+                        alert("First num > than second num");
+                    } else if (firstNum < secondNum) {
+                        alert("First num < than second num");
+                    } else if (firstNum === secondNum) {
+                        alert("First num = second num");
+                    }
+                } else {
+                    alert("Invalid second num");
+                }
+            } else {
+                alert("Invalid first num");
+            }
+        </script>
+    </body>
+</html>
